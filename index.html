@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tank Ascendancy V3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{--font-display:'Russo One',sans-serif;--font-body:'Inter',system-ui,sans-serif;--text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--color-bg:#ece7db;--color-surface:#f8f4eb;--color-surface-2:#fffdf8;--color-border:#d3cbb9;--color-text:#1f1e1b;--color-text-muted:#666258;--color-primary:#0c6b61;--color-primary-2:#1f95d1;--color-danger:#a43232;--color-warning:#b77712;--color-success:#3c7a29;--radius-md:.75rem;--radius-lg:1rem;--radius-full:999px;--shadow-md:0 10px 24px rgba(39,33,19,.12)}
+    [data-theme="dark"]{--color-bg:#121516;--color-surface:rgba(25,30,31,.9);--color-surface-2:rgba(31,38,39,.94);--color-border:rgba(145,164,159,.18);--color-text:#e8ece8;--color-text-muted:#9ba6a0;--color-primary:#43b39d;--color-primary-2:#6cbcf1;--color-danger:#e26c6c;--color-warning:#f0b04f;--color-success:#7ccd57;--shadow-md:0 14px 36px rgba(0,0,0,.35)}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at top,#223535 0%,var(--color-bg) 45%,#0d0f10 100%);color:var(--color-text);font-family:var(--font-body)}body{overflow:hidden}button{font:inherit}.app{display:grid;grid-template-columns:minmax(300px,380px) 1fr;min-height:100vh}.sidebar{background:linear-gradient(180deg,rgba(10,18,18,.92),rgba(20,25,26,.88));border-right:1px solid var(--color-border);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-4);overflow:auto;backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}.logo{display:flex;align-items:center;gap:var(--space-3)}.logo svg{width:42px;height:42px;color:var(--color-primary)}.title{font-family:var(--font-display);font-size:var(--text-xl);letter-spacing:.03em}.subtitle{font-size:var(--text-sm);color:var(--color-text-muted);max-width:28ch}.panel{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-lg);padding:var(--space-4);box-shadow:var(--shadow-md)}.section-title{font-size:var(--text-sm);text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-muted);margin-bottom:var(--space-3)}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}.stat{background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-3)}.stat strong{display:block;font-size:var(--text-lg);font-variant-numeric:tabular-nums}.stat span,.mini,.footer-note,.controls{color:var(--color-text-muted);font-size:var(--text-xs);line-height:1.45}.btn-row,.upgrade-list,.controls,.choice-list{display:grid;gap:var(--space-2)}button{border:none;border-radius:var(--radius-md);min-height:44px;padding:.8rem 1rem;cursor:pointer;transition:transform .16s ease,opacity .16s ease,background .16s ease}button:hover{transform:translateY(-1px)}button:active{transform:translateY(1px) scale(.99)}.btn-primary{background:linear-gradient(135deg,var(--color-primary),#266d67);color:#f4fffc;font-weight:700}.btn-secondary{background:rgba(255,255,255,.06);color:var(--color-text);border:1px solid var(--color-border)}.btn-warning{background:linear-gradient(135deg,var(--color-warning),#965a10);color:#20150b;font-weight:800}.main{position:relative;display:flex;flex-direction:column}.topbar{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-5) var(--space-2)}.pill{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.06);border:1px solid var(--color-border);border-radius:var(--radius-full);padding:.45rem .8rem;font-size:var(--text-xs)}.chip-wrap{display:flex;gap:var(--space-2);flex-wrap:wrap}.chip{font-size:var(--text-xs);color:#dcece4;background:rgba(67,179,157,.12);border:1px solid rgba(67,179,157,.24);border-radius:var(--radius-full);padding:.35rem .7rem}.game-shell{flex:1;padding:var(--space-3) var(--space-5) var(--space-5);min-height:0}.game-frame{position:relative;width:100%;height:100%;min-height:620px;border-radius:1.4rem;overflow:hidden;border:1px solid var(--color-border);background:#0d1112;box-shadow:var(--shadow-md)}canvas{width:100%;height:100%;display:block;background:#121a1c}.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:var(--space-4)}.hud-top,.hud-bottom{display:flex;justify-content:space-between;gap:var(--space-3)}.hud-card{pointer-events:auto;background:rgba(12,16,17,.55);border:1px solid rgba(196,215,209,.15);backdrop-filter:blur(10px);color:#edf7f2;border-radius:var(--radius-md);padding:.8rem .95rem;min-width:150px}.hud-card strong{display:block;font-size:var(--text-sm);font-variant-numeric:tabular-nums}.hud-card span{display:block;font-size:var(--text-xs);color:#a9b8b0}.center-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:var(--space-5);background:linear-gradient(180deg,rgba(4,8,8,.70),rgba(7,12,13,.60))}.menu{max-width:720px;width:min(100%,720px);background:rgba(16,21,22,.94);border:1px solid rgba(200,218,214,.14);border-radius:1.5rem;box-shadow:var(--shadow-md);padding:var(--space-6);display:grid;gap:var(--space-4)}.menu h2{margin:0;font-family:var(--font-display);font-size:var(--text-2xl)}.menu p{margin:0;color:#afbbb5;max-width:60ch}.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}.upgrade-item,.choice-card{display:grid;grid-template-columns:1fr auto;gap:var(--space-2);align-items:center;background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-3)}.upgrade-item h4,.choice-card h4{margin:0 0 .2rem;font-size:var(--text-sm)}.upgrade-item p,.choice-card p{margin:0;color:var(--color-text-muted);font-size:var(--text-xs)}.progress{height:10px;width:100%;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--color-primary),var(--color-primary-2));width:0%}
+    @media (max-width:980px){body{overflow:auto}.app{grid-template-columns:1fr}.sidebar{order:2;border-right:none;border-top:1px solid var(--color-border)}.game-shell{padding:0 var(--space-4) var(--space-4)}.game-frame{min-height:460px}.menu-grid,.stats{grid-template-columns:1fr}.hud-top,.hud-bottom{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 64 64" fill="none" aria-label="Tank Ascendancy logo">
+          <rect x="10" y="24" width="28" height="18" rx="4" stroke="currentColor" stroke-width="4"></rect>
+          <path d="M38 29h12l4 4v5H38" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M24 24v-8l20-4" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+          <circle cx="18" cy="46" r="4" fill="currentColor"></circle>
+          <circle cx="31" cy="46" r="4" fill="currentColor"></circle>
+          <circle cx="46" cy="46" r="4" fill="currentColor"></circle>
+        </svg>
+        <div>
+          <div class="title">Tank Ascendancy V3</div>
+          <div class="subtitle">Классическое прямолинейное движение, мягче AI врагов, защита базы и награда выбора между уровнями.</div>
+        </div>
+      </div>
+      <button id="themeToggle" class="btn-secondary" aria-label="Переключить тему">◐</button>
+    </div>
+
+    <section class="panel">
+      <div class="section-title">Кампания</div>
+      <div class="stats">
+        <div class="stat"><strong id="stageValue">1</strong><span>Уровень кампании</span></div>
+        <div class="stat"><strong id="quotaValue">0 / 0</strong><span>Прогресс зачистки</span></div>
+        <div class="stat"><strong id="xpValue">0 / 120</strong><span>Боевой опыт</span></div>
+        <div class="stat"><strong id="scrapValue">0</strong><span>Металлолом</span></div>
+      </div>
+      <div style="margin-top:var(--space-3)"><div class="progress"><i id="xpBar"></i></div></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">Что изменил</div>
+      <div class="controls">
+        <div>Враги стали менее агрессивными: реже стреляют, дольше думают и не так жёстко давят игрока.</div>
+        <div>Танки двигаются только по прямым осям, без диагонали, как в классических денди-«танчиках».</div>
+        <div>Добавлена база, которую нужно защищать от противников.</div>
+        <div>После уровня можно выбрать одну из наград для сборки билда.</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">Прокачка ангара</div>
+      <div class="upgrade-list" id="upgradeList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">Режимы</div>
+      <div class="btn-row">
+        <button class="btn-primary" id="soloBtn">Одиночный рейд</button>
+        <button class="btn-secondary" id="coopBtn">Локальный кооп</button>
+        <button class="btn-warning" id="netBtn">Сетевая схема</button>
+      </div>
+      <p class="footer-note" id="modeDescription">Эта версия ближе к классическому ощущению Battle City, но уже с современным progression layer.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">Рекомендации на V4</div>
+      <div class="controls">
+        <div>Сделать шаблоны уровней: лес, завод, крепость, ледяная база.</div>
+        <div>Ввести отдельные spawn-гейты врагов вместо появления из одной зоны.</div>
+        <div>Добавить типы снарядов: бронебойный, оглушающий, взрывной.</div>
+        <div>Подготовить код под touch UI и будущий Godot-перенос. </div>
+      </div>
+    </section>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="pill">Версия: 0.3.0</div>
+      <div class="chip-wrap">
+        <span class="chip">No diagonal move</span>
+        <span class="chip">Calmer AI</span>
+        <span class="chip">Base defense</span>
+        <span class="chip">Reward pick</span>
+      </div>
+    </div>
+    <div class="game-shell">
+      <div class="game-frame">
+        <canvas id="game" width="1248" height="768"></canvas>
+        <div class="hud">
+          <div class="hud-top">
+            <div class="hud-card"><strong id="hudHealth">HP 100</strong><span>Экипаж и броня</span></div>
+            <div class="hud-card"><strong id="hudStage">Уровень 1</strong><span>Переход только после зачистки карты</span></div>
+            <div class="hud-card"><strong id="hudTimer">00:00</strong><span>Время рейда</span></div>
+          </div>
+          <div class="hud-bottom">
+            <div class="hud-card"><strong id="hudMode">Solo</strong><span>Режим боя</span></div>
+            <div class="hud-card"><strong id="hudQuota">Осталось: 0</strong><span>Противников до завершения</span></div>
+            <div class="hud-card"><strong id="hudBase">База 100%</strong><span>Если база уничтожена — миссия проиграна</span></div>
+          </div>
+        </div>
+        <div class="center-overlay" id="overlay">
+          <div class="menu">
+            <div class="chip-wrap">
+              <span class="chip">Retro lane feel</span>
+              <span class="chip">Battle City spirit</span>
+              <span class="chip">Campaign structure</span>
+            </div>
+            <h2>Третья версия готова</h2>
+            <p>Я сделал движение танков только по прямой, смягчил поведение противников и добавил ещё один важный слой — защиту базы. После прохождения уровня теперь даётся выбор из нескольких наград, чтобы кампания ощущалась как серия тактических решений.</p>
+            <div class="menu-grid">
+              <button class="btn-primary" id="startBtn">Запустить кампанию</button>
+              <button class="btn-secondary" id="resumeBtn">Скрыть меню</button>
+              <button class="btn-secondary" id="howBtn">Что ещё усилить</button>
+              <button class="btn-warning" id="resetBtn">Новая кампания</button>
+            </div>
+            <div class="choice-list" id="rewardChoices" style="display:none"></div>
+            <div class="footer-note" id="conceptText">Если ощущение станет ближе к оригинальным танчикам, следующим шагом надо будет полировать pathing, спавн врагов и дизайн конкретных карт.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+const canvas=document.getElementById('game'); const ctx=canvas.getContext('2d'); const overlay=document.getElementById('overlay');
+const TILE=48,COLS=26,ROWS=16,MAP_W=COLS*TILE,MAP_H=ROWS*TILE;
+const ui={stageValue:document.getElementById('stageValue'),quotaValue:document.getElementById('quotaValue'),xpValue:document.getElementById('xpValue'),scrapValue:document.getElementById('scrapValue'),xpBar:document.getElementById('xpBar'),hudHealth:document.getElementById('hudHealth'),hudStage:document.getElementById('hudStage'),hudTimer:document.getElementById('hudTimer'),hudMode:document.getElementById('hudMode'),hudQuota:document.getElementById('hudQuota'),hudBase:document.getElementById('hudBase'),upgradeList:document.getElementById('upgradeList'),modeDescription:document.getElementById('modeDescription'),conceptText:document.getElementById('conceptText'),rewardChoices:document.getElementById('rewardChoices')};
+const keyState={}; addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter'].includes(e.code))e.preventDefault();keyState[e.code]=true;if(e.code==='KeyP')togglePause();if(e.code==='Escape')showOverlay(true)}); addEventListener('keyup',e=>keyState[e.code]=false);
+const rand=(a,b)=>Math.random()*(b-a)+a, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), dist=(a,b,c,d)=>Math.hypot(c-a,d-b), timeFmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const DIRS={up:{x:0,y:-1,a:-Math.PI/2},down:{x:0,y:1,a:Math.PI/2},left:{x:-1,y:0,a:Math.PI},right:{x:1,y:0,a:0}};
+const state={running:false,paused:true,lastTime:0,elapsed:0,mode:'solo',campaign:{stage:1,level:1,xp:0,xpToNext:120,scrap:0,upgrades:{damage:0,reload:0,hull:0,speed:0,ricochet:0,drone:0,mines:0,burst:0}},level:{map:[],enemyQuota:8,enemiesDestroyed:0,enemiesSpawned:0,spawnTimer:0,style:'meadow',cleared:false,rewardPending:false},player1:null,player2:null,base:null,enemies:[],bullets:[],pickups:[],particles:[],texts:[],explosions:[],mines:[],shake:0,skillCooldown:0};
+function tile(c,r){return state.level.map[r]?.[c]} function setTile(c,r,v){if(state.level.map[r])state.level.map[r][c]=v} function mk(type,hp,solid,destructible,color){return{type,hp,maxHp:hp,solid,destructible,color}} function canTankPass(t){return !t.solid||t.type==='bush'} function canBulletPass(t){return !t.solid||t.type==='bush'}
+function createPlayer(id,x,y,tint){const hull=state.campaign.upgrades.hull,speed=state.campaign.upgrades.speed;return{id,x,y,size:20,dir:'up',angle:-Math.PI/2,speed:166+speed*10,hp:100+hull*18,maxHp:100+hull*18,reload:0,dash:0,mineCd:0,shield:0,tint,droneOrbit:rand(0,Math.PI*2)}}
+function generateLevel(stage){state.level.enemyQuota=7+Math.floor(stage*1.35);state.level.enemiesDestroyed=0;state.level.enemiesSpawned=0;state.level.spawnTimer=.8;state.level.style=['meadow','fort','river','factory'][(stage-1)%4];state.level.cleared=false;state.level.rewardPending=false;state.enemies=[];state.bullets=[];state.pickups=[];state.particles=[];state.texts=[];state.explosions=[];state.mines=[];const map=[];for(let r=0;r<ROWS;r++){const row=[];for(let c=0;c<COLS;c++)row.push(mk('floor',0,false,false,'#182224'));map.push(row)}for(let c=0;c<COLS;c++){map[0][c]=mk('steel',999,true,false,'#6f8188');map[ROWS-1][c]=mk('steel',999,true,false,'#6f8188')}for(let r=0;r<ROWS;r++){map[r][0]=mk('steel',999,true,false,'#6f8188');map[r][COLS-1]=mk('steel',999,true,false,'#6f8188')}
+  const place=(count,creator)=>{let guard=0;while(count>0&&guard<4000){guard++;const c=Math.floor(rand(1,COLS-1)),r=Math.floor(rand(1,ROWS-1));if((c<7&&r>ROWS-6)||(c>COLS-7&&r<6)||Math.abs(c-(COLS/2))<2&&r>ROWS-5)continue;if(map[r][c].type!=='floor')continue;creator(c,r);count--}};
+  place(52+stage*4,(c,r)=>map[r][c]=mk('brick',2+Math.floor(stage/4),true,true,'#9a6044')); place(10+Math.floor(stage*1.2),(c,r)=>map[r][c]=mk('steel',999,true,false,'#77868b')); place(8+Math.floor(stage*.6),(c,r)=>map[r][c]=mk('water',999,true,false,'#285c88')); place(18+Math.floor(stage*1.1),(c,r)=>map[r][c]=mk('bush',1,false,false,'#355e31'));
+  for(let r=ROWS-5;r<ROWS-1;r++)for(let c=Math.floor(COLS/2)-2;c<=Math.floor(COLS/2)+2;c++)map[r][c]=mk('floor',0,false,false,'#182224');
+  for(let c=2;c<COLS-2;c++)if(Math.random()<.22) for(let r=2;r<ROWS-2;r++) if(Math.random()<.03) map[r][c]=mk('floor',0,false,false,'#182224');
+  state.level.map=map; state.base={x:Math.floor(COLS/2)*TILE+TILE/2,y:(ROWS-2)*TILE+TILE/2,hp:140,maxHp:140};
+  state.player1=createPlayer('P1',TILE*4,(ROWS-3)*TILE+TILE/2,'#5ad2b8'); state.player2=state.mode==='coop'?createPlayer('P2',TILE*6,(ROWS-3)*TILE+TILE/2,'#8ab5ff'):null;
+  spawnText(`Уровень ${stage}`,canvas.width/2,82,'#f7f4d4',32,2,true);
+}
+function addXp(val){state.campaign.xp+=val;while(state.campaign.xp>=state.campaign.xpToNext){state.campaign.xp-=state.campaign.xpToNext;state.campaign.level++;state.campaign.xpToNext=Math.round(state.campaign.xpToNext*1.2);state.campaign.scrap+=3;spawnText(`Ангар ${state.campaign.level}`,canvas.width/2,120,'#8fe0ff',24,1.7,true)}}
+function nearestEnemy(x,y){let best=null,bestD=1e9;for(const e of state.enemies){const d=dist(x,y,e.x,e.y);if(d<bestD){bestD=d;best=e}}return best}
+function shoot(tank,team='player',spread=0,damageExtra=0){const damage=team==='enemy'?10+state.campaign.stage*.9:18+state.campaign.upgrades.damage*6+damageExtra;const speed=team==='enemy'?250:390;state.bullets.push({x:tank.x+Math.cos(tank.angle)*(tank.size+7),y:tank.y+Math.sin(tank.angle)*(tank.size+7),vx:Math.cos(tank.angle+spread)*speed,vy:Math.sin(tank.angle+spread)*speed,radius:team==='enemy'?5:5.5,damage,life:team==='enemy'?3.6:2.2,team,ricochet:team==='player'?state.campaign.upgrades.ricochet:0,chain:team==='player'?state.campaign.upgrades.burst:0,color:team==='enemy'?'#ffb389':'#9cfbf0'});tank.reload=team==='enemy'?rand(1.9,3.2):Math.max(.18,.65-state.campaign.upgrades.reload*.08);if(team==='player'&&state.campaign.upgrades.burst>0){for(const off of[-.14,.14])if(Math.random()<.55)state.bullets.push({x:tank.x,y:tank.y,vx:Math.cos(tank.angle+off)*370,vy:Math.sin(tank.angle+off)*370,radius:4,damage:10+state.campaign.upgrades.damage*3,life:1.3,team:'player',ricochet:0,chain:0,color:'#7de4ff'})}}
+function spawnEnemy(){if(state.level.enemiesSpawned>=state.level.enemyQuota)return;const stage=state.campaign.stage;const isBoss=state.level.enemiesSpawned===state.level.enemyQuota-1&&stage%5===0;const types=[{kind:'grunt',hp:50,speed:66,reload:2.5,color:'#ef7d7d'},{kind:'guard',hp:62,speed:54,reload:2.8,color:'#e7aa68'},{kind:'sniper',hp:38,speed:48,reload:3.2,color:'#c88fff'}];const pick=types[Math.min(types.length-1,Math.floor(Math.random()*Math.min(types.length,1+Math.floor(stage/4))))];const x=(COLS-3.5)*TILE,y=TILE*2.5;state.enemies.push({x,y,size:isBoss?28:20,dir:'down',angle:Math.PI/2,speed:(isBoss?58:pick.speed)+stage*1.2,hp:(isBoss?220:pick.hp)*(1+stage*.12),maxHp:(isBoss?220:pick.hp)*(1+stage*.12),reload:rand(1.4,pick.reload),think:rand(.6,1.3),kind:isBoss?'boss':pick.kind,color:isBoss?'#ffb457':pick.color,targetMode:'base'});state.level.enemiesSpawned++}
+function spawnText(text,x,y,color,size=16,life=.9,center=false){state.texts.push({text,x,y,color,size,life,maxLife:life,center})}
+function explode(x,y,size,color){state.explosions.push({x,y,size,color,life:.42,maxLife:.42});for(let i=0;i<size;i++)state.particles.push({x,y,vx:rand(-120,120),vy:rand(-120,120),life:rand(.3,.8),maxLife:rand(.3,.8),radius:rand(2,5),color})}
+function moveCardinalTank(tank,dt,controls){if(!tank||tank.hp<=0)return;let desired=null;if(controls.up)desired='up';else if(controls.down)desired='down';else if(controls.left)desired='left';else if(controls.right)desired='right';if(desired){tank.dir=desired;tank.angle=DIRS[desired].a}const dashMul=controls.dash&&tank.dash<=0?1.9:1;if(controls.dash&&tank.dash<=0)tank.dash=1.8;const move=desired?DIRS[desired]:{x:0,y:0};const vx=move.x*tank.speed*dashMul,vy=move.y*tank.speed*dashMul;attemptMove(tank,vx*dt,vy*dt);if(controls.fire&&tank.reload<=0)shoot(tank);if(controls.mine&&tank.mineCd<=0&&state.campaign.upgrades.mines>0){state.mines.push({x:tank.x,y:tank.y,life:15,radius:28+state.campaign.upgrades.mines*10});tank.mineCd=7.2-state.campaign.upgrades.mines*.6}if(state.campaign.upgrades.drone>0){tank.droneOrbit+=dt*1.6;const dx=tank.x+Math.cos(tank.droneOrbit)*42,dy=tank.y+Math.sin(tank.droneOrbit)*42;if(Math.random()<dt*(.5+state.campaign.upgrades.drone*.3)){const e=nearestEnemy(dx,dy);if(e){const a=Math.atan2(e.y-dy,e.x-dx);state.bullets.push({x:dx,y:dy,vx:Math.cos(a)*340,vy:Math.sin(a)*340,radius:4,damage:8+state.campaign.upgrades.drone*4,life:1.7,team:'player',ricochet:0,chain:0,color:'#d6fb78'})}}}tank.reload-=dt;tank.dash-=dt;tank.mineCd-=dt;tank.shield=Math.max(0,tank.shield-dt)}
+function attemptMove(unit,dx,dy){const test=(nx,ny)=>{const pts=[[nx-unit.size,ny-unit.size],[nx+unit.size,ny-unit.size],[nx-unit.size,ny+unit.size],[nx+unit.size,ny+unit.size]];for(const [px,py] of pts){const t=tile(Math.floor(px/TILE),Math.floor(py/TILE));if(t&&!canTankPass(t))return false}return true}; if(dx&&test(unit.x+dx,unit.y))unit.x+=dx; if(dy&&test(unit.x,unit.y+dy))unit.y+=dy; unit.x=clamp(unit.x,28,MAP_W-28); unit.y=clamp(unit.y,28,MAP_H-28)}
+function activateSkill(){if(state.skillCooldown>0||!state.player1||state.player1.hp<=0)return;state.player1.shield=2.5+state.campaign.upgrades.hull*.1;state.skillCooldown=10-state.campaign.upgrades.reload*.45;spawnText('ЩИТ',state.player1.x,state.player1.y-36,'#8fdfff',18,1)}
+function enemyStepDirection(enemy,target){const dx=target.x-enemy.x,dy=target.y-enemy.y;if(Math.abs(dx)>Math.abs(dy))return dx>0?'right':'left';return dy>0?'down':'up'}
+function updateEnemies(dt){const players=[state.player1,state.player2].filter(Boolean).filter(p=>p.hp>0);for(const enemy of state.enemies){enemy.think-=dt; enemy.reload-=dt; if(enemy.think<=0){const playerTarget=players.length?players.sort((a,b)=>dist(enemy.x,enemy.y,a.x,a.y)-dist(enemy.x,enemy.y,b.x,b.y))[0]:null; const focus=(playerTarget&&dist(enemy.x,enemy.y,playerTarget.x,playerTarget.y)<220&&Math.random()<.45)?playerTarget:state.base; enemy.targetMode=focus===state.base?'base':'player'; enemy.dir=enemyStepDirection(enemy,focus); enemy.angle=DIRS[enemy.dir].a; enemy.think=rand(.45,1.1)+(enemy.kind==='boss'?.2:.5)} const mv=DIRS[enemy.dir]; attemptMove(enemy,mv.x*enemy.speed*dt,mv.y*enemy.speed*dt); const shootTarget=enemy.targetMode==='player'&&players.length?players[0]:state.base; const aligned=Math.abs((enemy.dir==='left'||enemy.dir==='right'?shootTarget.y-enemy.y:shootTarget.x-enemy.x))<28; const range=enemy.kind==='sniper'?420:enemy.kind==='boss'?360:260; if(enemy.reload<=0&&aligned&&dist(enemy.x,enemy.y,shootTarget.x,shootTarget.y)<range){shoot(enemy,'enemy')}}}
+function tryDamageTile(x,y,bullet){const c=Math.floor(x/TILE),r=Math.floor(y/TILE),t=tile(c,r); if(!t||canBulletPass(t))return false; if(t.type==='brick'){t.hp-=1+Math.floor(state.campaign.upgrades.damage/2); explode((c+.5)*TILE,(r+.5)*TILE,8,'#d09571'); if(t.hp<=0)setTile(c,r,mk('floor',0,false,false,'#182224'))} bullet.life=0; return true}
+function dropPickup(x,y){const types=['scrap','xp','heal']; const type=types[Math.floor(Math.random()*types.length)]; state.pickups.push({x,y,type,life:18,bob:rand(0,Math.PI*2)})}
+function killEnemy(enemy){state.level.enemiesDestroyed++; state.campaign.scrap+=enemy.kind==='boss'?8:1; addXp(enemy.kind==='boss'?60:15); if(Math.random()<.68)dropPickup(enemy.x,enemy.y); explode(enemy.x,enemy.y,enemy.kind==='boss'?24:12,enemy.kind==='boss'?'#ffb768':'#ff8f8f'); state.enemies=state.enemies.filter(e=>e!==enemy)}
+function chainStrike(source,damage,hops){if(hops<=0)return; const next=state.enemies.find(e=>e!==source&&dist(source.x,source.y,e.x,e.y)<130); if(!next)return; next.hp-=damage; explode((source.x+next.x)/2,(source.y+next.y)/2,8,'#a8a4ff'); if(next.hp<=0)killEnemy(next); chainStrike(next,damage*.7,hops-1)}
+function updateBullets(dt){for(let i=state.bullets.length-1;i>=0;i--){const b=state.bullets[i],px=b.x,py=b.y; b.x+=b.vx*dt; b.y+=b.vy*dt; b.life-=dt; tryDamageTile(b.x,b.y,b)||tryDamageTile((b.x+px)/2,(b.y+py)/2,b); if(b.x<8||b.x>MAP_W-8){if(b.ricochet>0){b.vx*=-1;b.ricochet--}else b.life=0} if(b.y<8||b.y>MAP_H-8){if(b.ricochet>0){b.vy*=-1;b.ricochet--}else b.life=0}
+  if(b.team==='player'){for(const enemy of [...state.enemies]) if(dist(b.x,b.y,enemy.x,enemy.y)<enemy.size+b.radius){enemy.hp-=b.damage; b.life=0; spawnText(`-${Math.round(b.damage)}`,enemy.x,enemy.y,'#fff1a6'); if(b.chain>0)chainStrike(enemy,b.damage*.4,b.chain); if(enemy.hp<=0)killEnemy(enemy); break}}
+  else{for(const unit of [state.player1,state.player2].filter(Boolean)){if(unit.hp>0&&dist(b.x,b.y,unit.x,unit.y)<unit.size+b.radius){if(unit.shield>0){b.team='player';b.vx*=-1;b.vy*=-1;b.color='#9ee8ff';spawnText('Щит',unit.x,unit.y-28,'#8adfff')}else{unit.hp-=b.damage;b.life=0;state.shake=.15;spawnText(`-${Math.round(b.damage)}`,unit.x,unit.y,'#ff9c9c'); if(unit.hp<0)unit.hp=0} break}} if(dist(b.x,b.y,state.base.x,state.base.y)<22+b.radius){state.base.hp-=b.damage; b.life=0; state.shake=.18; spawnText(`База -${Math.round(b.damage)}`,state.base.x,state.base.y-28,'#ffb3a1')}}
+  if(b.life<=0)state.bullets.splice(i,1)}}
+function updatePickups(dt){for(let i=state.pickups.length-1;i>=0;i--){const p=state.pickups[i]; p.life-=dt; p.bob+=dt*3; for(const unit of [state.player1,state.player2].filter(Boolean)){if(unit.hp>0&&dist(unit.x,unit.y,p.x,p.y)<unit.size+14){if(p.type==='scrap')state.campaign.scrap+=2; if(p.type==='xp')addXp(20); if(p.type==='heal')unit.hp=Math.min(unit.maxHp,unit.hp+26); spawnText(p.type==='heal'?'+HP':p.type==='xp'?'+XP':'+SCRAP',p.x,p.y,'#97ffc2'); state.pickups.splice(i,1); break}} if(p.life<=0)state.pickups.splice(i,1)}}
+function updateMines(dt){for(let i=state.mines.length-1;i>=0;i--){const m=state.mines[i]; m.life-=dt; let det=false; for(const e of state.enemies){if(dist(m.x,m.y,e.x,e.y)<m.radius+e.size){det=true;break}} if(det){for(const e of [...state.enemies]) if(dist(m.x,m.y,e.x,e.y)<m.radius*2.4){e.hp-=26+state.campaign.upgrades.mines*18; if(e.hp<=0)killEnemy(e)} explode(m.x,m.y,m.radius,'#f7d56c'); state.mines.splice(i,1); continue} if(m.life<=0)state.mines.splice(i,1)}}
+function updateFX(dt){for(const list of [state.particles,state.texts,state.explosions]) for(let i=list.length-1;i>=0;i--){const item=list[i]; item.life-=dt; if('vx' in item){item.x+=item.vx*dt; item.y+=item.vy*dt; item.vx*=.96; item.vy*=.96} if(item.text)item.y-=22*dt; if(item.life<=0)list.splice(i,1)}}
+function levelCleared(){state.level.cleared=true; state.level.rewardPending=true; state.running=false; state.paused=true; showOverlay(true); buildRewardChoices(); ui.conceptText.textContent='Уровень пройден. Выбери одну награду и продолжай кампанию.'}
+function buildRewardChoices(){ui.rewardChoices.style.display='grid'; ui.rewardChoices.innerHTML=''; const rewards=[{title:'+4 лома',desc:'Быстрый экономический буст.',apply:()=>state.campaign.scrap+=4},{title:'+35 XP',desc:'Ускоряет рост ангара.',apply:()=>addXp(35)},{title:'Ремонт базы',desc:'Восстанавливает 35 HP базы.',apply:()=>state.base.hp=Math.min(state.base.maxHp,state.base.hp+35)},{title:'Ремонт корпуса',desc:'Восстанавливает 30 HP P1 и P2.',apply:()=>{if(state.player1)state.player1.hp=Math.min(state.player1.maxHp,state.player1.hp+30);if(state.player2)state.player2.hp=Math.min(state.player2.maxHp,state.player2.hp+30)}}].sort(()=>Math.random()-.5).slice(0,3); rewards.forEach(r=>{const card=document.createElement('div'); card.className='choice-card'; card.innerHTML=`<div><h4>${r.title}</h4><p>${r.desc}</p></div>`; const btn=document.createElement('button'); btn.className='btn-primary'; btn.textContent='Выбрать'; btn.onclick=()=>{r.apply(); ui.rewardChoices.style.display='none'; state.campaign.stage++; generateLevel(state.campaign.stage); state.running=true; state.paused=false; overlay.style.display='none'; updateUI()}; card.appendChild(btn); ui.rewardChoices.appendChild(card)})}
+function updateLevel(dt){if(state.level.rewardPending)return; if(state.level.enemiesSpawned<state.level.enemyQuota&&state.enemies.length<(state.mode==='coop'?6:4)+Math.floor(state.campaign.stage/4)){state.level.spawnTimer-=dt; if(state.level.spawnTimer<=0){spawnEnemy(); state.level.spawnTimer=Math.max(.7,1.5-state.campaign.stage*.03)}} if(state.level.enemiesDestroyed>=state.level.enemyQuota&&state.enemies.length===0&&!state.level.cleared)levelCleared()}
+function checkFail(){const playersAlive=[state.player1,state.player2].filter(Boolean).some(p=>p.hp>0); if(state.base.hp<=0||!playersAlive){state.running=false; state.paused=true; showOverlay(true); ui.rewardChoices.style.display='none'; ui.conceptText.textContent=`Миссия провалена на уровне ${state.campaign.stage}. Эта версия уже ближе к денди-классике: следующий этап — точные спавн-гейты, паттерны врагов и баланс разрушения базы.`}}
+function update(dt){if(!state.running||state.paused)return; state.elapsed+=dt; state.skillCooldown=Math.max(0,state.skillCooldown-dt); if(keyState['KeyQ'])activateSkill(); moveCardinalTank(state.player1,dt,{up:keyState['KeyW'],down:keyState['KeyS'],left:keyState['KeyA'],right:keyState['KeyD'],fire:keyState['Space'],dash:keyState['ShiftLeft']||keyState['ShiftRight'],mine:keyState['KeyE']}); moveCardinalTank(state.player2,dt,{up:keyState['ArrowUp'],down:keyState['ArrowDown'],left:keyState['ArrowLeft'],right:keyState['ArrowRight'],fire:keyState['Enter'],dash:keyState['ControlRight'],mine:keyState['Slash']}); updateEnemies(dt); updateBullets(dt); updatePickups(dt); updateMines(dt); updateFX(dt); updateLevel(dt); checkFail(); updateUI()}
+function drawMap(){for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const t=tile(c,r); ctx.fillStyle=t.type==='floor'?(state.level.style==='factory'?'#1a2124':state.level.style==='river'?'#152427':state.level.style==='fort'?'#1b2022':'#182224'):t.color; ctx.fillRect(c*TILE,r*TILE,TILE,TILE); if(t.type==='brick'){ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(c*TILE+4,r*TILE+6,TILE-8,8);ctx.fillRect(c*TILE+6,r*TILE+22,TILE-12,6);ctx.fillStyle='rgba(255,255,255,.06)';ctx.fillRect(c*TILE+6,r*TILE+34,TILE-12,5)} if(t.type==='steel'){ctx.strokeStyle='rgba(230,246,255,.18)'; ctx.strokeRect(c*TILE+.5,r*TILE+.5,TILE-1,TILE-1)} if(t.type==='water'){ctx.fillStyle='rgba(255,255,255,.08)'; ctx.fillRect(c*TILE+4,r*TILE+8,TILE-8,4)} if(t.type==='bush'){ctx.fillStyle='rgba(78,132,57,.35)'; ctx.fillRect(c*TILE+5,r*TILE+5,TILE-10,TILE-10)}}}
+function drawBase(){const hp=Math.max(0,state.base.hp/state.base.maxHp); ctx.save(); ctx.translate(state.base.x,state.base.y); ctx.fillStyle='#d3b86e'; ctx.fillRect(-18,-18,36,36); ctx.fillStyle='#3b2f19'; ctx.fillRect(-10,-10,20,20); ctx.fillStyle='#f5e7b2'; ctx.fillText('★',-6,6); ctx.restore(); ctx.fillStyle='rgba(0,0,0,.5)'; ctx.fillRect(state.base.x-24,state.base.y-30,48,6); ctx.fillStyle=hp>.45?'#78d15d':hp>.2?'#f0b34f':'#e67878'; ctx.fillRect(state.base.x-24,state.base.y-30,48*hp,6)}
+function drawTank(tank){if(!tank||tank.hp<=0)return; ctx.save(); ctx.translate(tank.x,tank.y); ctx.rotate(tank.angle); ctx.fillStyle=tank.tint; ctx.strokeStyle='rgba(10,10,10,.65)'; ctx.lineWidth=2; ctx.fillRect(-18,-14,36,28); ctx.strokeRect(-18,-14,36,28); ctx.fillStyle='#20302d'; ctx.fillRect(-10,-9,20,18); ctx.strokeRect(-10,-9,20,18); ctx.fillStyle='#c0ece2'; ctx.fillRect(0,-3,24,6); for(const tx of[-16,16]){ctx.fillStyle='#101717'; ctx.fillRect(tx-3,-20,6,40)} ctx.restore(); const hp=tank.hp/tank.maxHp; ctx.fillStyle='rgba(0,0,0,.5)'; ctx.fillRect(tank.x-22,tank.y-30,44,6); ctx.fillStyle=hp>.45?'#78d15d':hp>.2?'#f0b34f':'#e67878'; ctx.fillRect(tank.x-22,tank.y-30,44*hp,6); if(tank.shield>0){ctx.strokeStyle='rgba(120,220,255,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(tank.x,tank.y,tank.size+10+Math.sin(performance.now()/90)*2,0,Math.PI*2);ctx.stroke()} if(state.campaign.upgrades.drone>0){const rx=tank.x+Math.cos(tank.droneOrbit)*42,ry=tank.y+Math.sin(tank.droneOrbit)*42;ctx.fillStyle='#d5f873';ctx.beginPath();ctx.arc(rx,ry,6,0,Math.PI*2);ctx.fill()}}
+function drawEnemies(){for(const e of state.enemies){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.angle);ctx.fillStyle=e.color;ctx.fillRect(-e.size,-e.size*.72,e.size*2,e.size*1.44);ctx.fillStyle=e.kind==='boss'?'#532f14':'#4b1e1e';ctx.fillRect(-e.size*.38,-e.size*.36,e.size*.76,e.size*.72);ctx.fillStyle='#f0d4a4';ctx.fillRect(0,-4,e.size+10,8);ctx.restore();ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(e.x-e.size,e.y-e.size-14,e.size*2,5);ctx.fillStyle=e.kind==='boss'?'#ffc76c':e.color;ctx.fillRect(e.x-e.size,e.y-e.size-14,e.size*2*(e.hp/e.maxHp),5)}}
+function drawBullets(){for(const b of state.bullets){ctx.fillStyle=b.color;ctx.beginPath();ctx.arc(b.x,b.y,b.radius,0,Math.PI*2);ctx.fill()}}
+function drawPickups(){for(const p of state.pickups){const y=p.y+Math.sin(p.bob)*5;ctx.fillStyle=p.type==='scrap'?'#b1c8d9':p.type==='xp'?'#8be8bb':'#ff9c8e';ctx.beginPath();ctx.roundRect(p.x-10,y-10,20,20,6);ctx.fill()}}
+function drawMines(){for(const m of state.mines){ctx.strokeStyle='rgba(255,210,110,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(m.x,m.y,m.radius+Math.sin(performance.now()/120)*3,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#f0b04f';ctx.fillRect(m.x-7,m.y-7,14,14)}}
+function drawFX(){for(const ex of state.explosions){const t=ex.life/ex.maxLife;ctx.globalAlpha=t;ctx.fillStyle=ex.color;ctx.beginPath();ctx.arc(ex.x,ex.y,ex.size*(1-t*.1),0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}for(const p of state.particles){ctx.fillStyle=p.color;ctx.globalAlpha=p.life/p.maxLife;ctx.beginPath();ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1}for(const t of state.texts){ctx.globalAlpha=t.life/t.maxLife;ctx.fillStyle=t.color;ctx.font=`700 ${t.size}px Inter`;ctx.textAlign='center';ctx.fillText(t.text,t.x,t.y);ctx.globalAlpha=1}}
+function render(){const sx=state.shake>0?rand(-5,5):0,sy=state.shake>0?rand(-5,5):0;state.shake=Math.max(0,state.shake-.02);ctx.save();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.translate(sx,sy);drawMap();drawBase();drawPickups();drawMines();drawBullets();drawEnemies();drawTank(state.player1);drawTank(state.player2);drawFX();ctx.restore()}
+const upgradesMeta=[['damage','Усиление пушки','Быстрее ломает кирпичи и танки.',3],['reload','Автозаряд','Снижает паузу между выстрелами.',3],['hull','Композитная броня','Больше HP игрока.',4],['speed','Форсаж шасси','Поднимает скорость прямолинейного хода.',3],['ricochet','Рикошетные снаряды','Пули могут отражаться от границ.',2],['drone','Дрон сопровождения','Подстреливает ближайшие цели.',2],['mines','Инженерные мины','Сильнее держат узкие проходы.',2],['burst','Цепной залп','Лучше чистит группы врагов.',2]];
+function renderUpgradeList(){ui.upgradeList.innerHTML=''; upgradesMeta.forEach(([key,title,desc,max])=>{const lvl=state.campaign.upgrades[key],cost=2+lvl*2,wrap=document.createElement('div');wrap.className='upgrade-item';wrap.innerHTML=`<div><h4>${title} <span style="color:var(--color-text-muted)">${lvl}/${max}</span></h4><p>${desc}</p></div>`; const btn=document.createElement('button'); btn.className=lvl>=max?'btn-secondary':'btn-primary'; btn.textContent=lvl>=max?'Макс':`${cost} лома`; btn.disabled=lvl>=max; btn.onclick=()=>{if(lvl>=max||state.campaign.scrap<cost){spawnText('Нужно больше лома',canvas.width/2,canvas.height-46,'#ffc2a1');return} state.campaign.scrap-=cost; state.campaign.upgrades[key]++; if(state.player1){const hp=state.player1.hp; state.player1=Object.assign(createPlayer('P1',state.player1.x,state.player1.y,state.player1.tint),{hp:Math.min(hp+16,100+state.campaign.upgrades.hull*18),dir:state.player1.dir,angle:state.player1.angle})} if(state.player2){const hp2=state.player2.hp; state.player2=Object.assign(createPlayer('P2',state.player2.x,state.player2.y,state.player2.tint),{hp:Math.min(hp2+16,100+state.campaign.upgrades.hull*18),dir:state.player2.dir,angle:state.player2.angle})} updateUI()}; wrap.appendChild(btn); ui.upgradeList.appendChild(wrap)})}
+function updateUI(){ui.stageValue.textContent=state.campaign.stage; ui.quotaValue.textContent=`${state.level.enemiesDestroyed} / ${state.level.enemyQuota}`; ui.xpValue.textContent=`${state.campaign.xp} / ${state.campaign.xpToNext}`; ui.scrapValue.textContent=state.campaign.scrap; ui.xpBar.style.width=`${state.campaign.xp/state.campaign.xpToNext*100}%`; ui.hudHealth.textContent=`HP ${Math.round(state.player1?.hp||0)}${state.player2?` · P2 ${Math.round(state.player2.hp)}`:''}`; ui.hudStage.textContent=`Уровень ${state.campaign.stage}`; ui.hudTimer.textContent=timeFmt(state.elapsed); ui.hudMode.textContent=state.mode==='solo'?'Solo':state.mode==='coop'?'Co-op':'Network Blueprint'; ui.hudQuota.textContent=`Осталось: ${Math.max(0,state.level.enemyQuota-state.level.enemiesDestroyed)}`; ui.hudBase.textContent=`База ${Math.max(0,Math.round(state.base.hp/state.base.maxHp*100))}%`; ui.modeDescription.textContent=state.mode==='solo'?'Одиночный режим — самый чистый для проверки классического ощущения управления.':state.mode==='coop'?'Кооп — два танка прикрывают базу и проходы.':'Сетевой слой пока blueprint: уровень, база, тайлы и события разрушения уже подготовлены к синхронизации.'; renderUpgradeList()}
+function showOverlay(show){overlay.style.display=show?'flex':'none'; state.paused=show}
+function resetCampaign(){state.campaign={stage:1,level:1,xp:0,xpToNext:120,scrap:0,upgrades:{damage:0,reload:0,hull:0,speed:0,ricochet:0,drone:0,mines:0,burst:0}}; state.elapsed=0; generateLevel(1); updateUI(); ui.rewardChoices.style.display='none'}
+function start(){if(!state.player1)generateLevel(state.campaign.stage); state.running=true; state.paused=false; overlay.style.display='none'}
+function togglePause(){if(!state.running)return; state.paused=!state.paused; overlay.style.display=state.paused?'flex':'none'}
+document.getElementById('startBtn').onclick=()=>{generateLevel(state.campaign.stage); ui.rewardChoices.style.display='none'; start()};
+document.getElementById('resumeBtn').onclick=()=>{overlay.style.display='none'; if(!state.level.rewardPending){state.paused=false; state.running=true}};
+document.getElementById('resetBtn').onclick=()=>{resetCampaign(); showOverlay(true)};
+document.getElementById('soloBtn').onclick=()=>{state.mode='solo'; generateLevel(state.campaign.stage); updateUI()};
+document.getElementById('coopBtn').onclick=()=>{state.mode='coop'; generateLevel(state.campaign.stage); updateUI()};
+document.getElementById('netBtn').onclick=()=>{state.mode='network'; showOverlay(true); ui.rewardChoices.style.display='none'; ui.conceptText.textContent='Сетевая схема для этой версии стала лучше: теперь можно синхронизировать не только игроков и врагов, но и базу, разрушение кирпичей, завершение уровня и награды между stage.'; updateUI()};
+document.getElementById('howBtn').onclick=()=>{ui.rewardChoices.style.display='none'; ui.conceptText.textContent='Что я бы добавил дальше: орла-базу с отдельной бронёй, спавн врагов из 3 точек, уникальные enemy archetypes на карте и полноценный экран выбора модуля между уровнями.'};
+document.getElementById('themeToggle').onclick=()=>document.documentElement.setAttribute('data-theme',document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+function loop(ts){const dt=Math.min(.033,(ts-state.lastTime)/1000||.016); state.lastTime=ts; update(dt); render(); requestAnimationFrame(loop)}
+resetCampaign(); showOverlay(true); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
